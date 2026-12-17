@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Image Slider</title>
+<style>body{font-family:Arial;text-align:center;background:#eee;padding:30px}img{width:min(600px,90%);height:320px;object-fit:cover;border-radius:10px}button{padding:10px 20px;margin:15px}</style></head>
+<body><h1>Image Slider</h1><img id="slide" src="https://picsum.photos/id/1015/600/320" alt="Slider image"><br><button id="previous">Previous</button><button id="next">Next</button>
+<script>
+const images=["https://picsum.photos/id/1015/600/320","https://picsum.photos/id/1016/600/320","https://picsum.photos/id/1018/600/320"];
+let index=0;
+const slide=document.getElementById("slide");
+document.getElementById("next").addEventListener("click",function(){index++;if(index>=images.length)index=0;slide.src=images[index];});
+document.getElementById("previous").addEventListener("click",function(){index--;if(index<0)index=images.length-1;slide.src=images[index];});
+</script></body></html>
