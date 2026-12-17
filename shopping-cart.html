@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Shopping Cart</title>
+<style>body{font-family:Arial;background:#f3f3f3;padding:25px}.container{max-width:650px;margin:auto}.product,.cart{background:white;padding:15px;margin:12px 0;border-radius:8px}button{padding:8px 12px;cursor:pointer}</style></head>
+<body><div class="container"><h1>Shopping Cart</h1>
+<div class="product"><h3>Mobile - ₹10000</h3><button data-name="Mobile" data-price="10000">Add to Cart</button></div>
+<div class="product"><h3>Laptop - ₹50000</h3><button data-name="Laptop" data-price="50000">Add to Cart</button></div>
+<div class="product"><h3>Headphones - ₹2000</h3><button data-name="Headphones" data-price="2000">Add to Cart</button></div>
+<div class="cart"><h2>Your Cart</h2><div id="cartItems">No items added.</div><h3>Total: ₹<span id="total">0</span></h3></div></div>
+<script>
+let cart=[];
+document.querySelectorAll(".product button").forEach(function(button){
+ button.addEventListener("click",function(){addToCart(this.dataset.name,Number(this.dataset.price));});
+});
+function addToCart(name,price){cart.push({name:name,price:price});displayCart();}
+function displayCart(){
+ const cartItems=document.getElementById("cartItems");
+ let total=0;cartItems.innerHTML="";
+ if(cart.length===0){cartItems.textContent="No items added.";}
+ cart.forEach(function(item,index){
+  total+=item.price;
+  const row=document.createElement("p");
+  row.textContent=item.name+" - ₹"+item.price+" ";
+  const remove=document.createElement("button");
+  remove.textContent="Remove";
+  remove.addEventListener("click",function(){removeItem(index);});
+  row.appendChild(remove);cartItems.appendChild(row);
+ });
+ document.getElementById("total").textContent=total;
+}
+function removeItem(index){cart.splice(index,1);displayCart();}
+</script></body></html>
