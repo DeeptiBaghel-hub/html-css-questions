@@ -1,0 +1,25 @@
+<style>
+  body { text-align: center; font-family: sans-serif; }
+  input, button { font-size: 20px; padding: 10px; margin: 3px; }
+  button { width: 60px; }
+</style>
+
+<input id="box" readonly><br>
+
+<div onclick="press(event)">
+  <button>7</button><button>8</button><button>9</button><button>/</button><br>
+  <button>4</button><button>5</button><button>6</button><button>*</button><br>
+  <button>1</button><button>2</button><button>3</button><button>-</button><br>
+  <button>C</button><button>0</button><button>=</button><button>+</button>
+</div>
+
+<script>
+  function press(e) {
+    if (e.target.tagName != "BUTTON") return;
+    let v = e.target.innerText;
+
+    if (v == "C") box.value = "";
+    else if (v == "=") box.value = eval(box.value);
+    else box.value += v;
+  }
+</script>
