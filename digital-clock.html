@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:#111;font-family:Arial}
+.clock{padding:30px 45px;background:white;border-radius:12px;text-align:center}
+#time{font-size:48px;color:#2563eb}
+</style>
+</head>
+<body>
+<div class="clock"><h1>Digital Clock</h1><h2 id="time">00:00:00</h2></div>
+<script>
+function clock(){
+ const d=new Date();
+ let h=String(d.getHours()).padStart(2,"0");
+ let m=String(d.getMinutes()).padStart(2,"0");
+ let s=String(d.getSeconds()).padStart(2,"0");
+ document.getElementById("time").textContent=h+":"+m+":"+s;
+}
+clock();
+setInterval(clock,1000);
+</script>
+</body>
+</html>
