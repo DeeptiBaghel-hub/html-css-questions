@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Form Validation</title>
+<style>body{font-family:Arial;background:#eee}.box{max-width:350px;margin:60px auto;background:white;padding:25px;border-radius:10px}input,button{width:100%;padding:10px;margin:8px 0;box-sizing:border-box}#message{color:#d22}</style></head>
+<body><div class="box"><h2>Form Validation</h2><form id="myForm"><input id="name" placeholder="Name"><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><button type="submit">Submit</button><p id="message"></p></form></div>
+<script>
+document.getElementById("myForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+ if(name===""||email===""||password===""){message.textContent="Please fill all fields.";return;}
+ if(password.length<6){message.textContent="Password must be at least 6 characters.";return;}
+ message.style.color="green";message.textContent="Form submitted successfully!";
+});
+</script></body></html>
