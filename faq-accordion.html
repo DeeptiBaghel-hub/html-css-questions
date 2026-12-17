@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>People Also Ask - FAQ Accordion</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #202124;
+            color: #f1f3f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: normal;
+            margin-bottom: 18px;
+        }
+
+        .faq {
+            border-bottom: 1px solid #444;
+        }
+
+        .question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .arrow {
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #303134;
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .answer {
+            display: none;
+            padding: 0 0 18px;
+            color: #c6c6c6;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .faq.active .answer {
+            display: block;
+        }
+
+        .faq.active .arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h2>People also ask</h2>
+
+        <section class="faq">
+            <div class="question">
+                <span>What does FAQ mean?</span>
+                <span class="arrow" aria-hidden="true">⌄</span>
+            </div>
+            <div class="answer">
+                FAQ means Frequently Asked Questions.
+            </div>
+        </section>
+
+        <section class="faq">
+            <div class="question">
+                <span>What is the full form of FAQs?</span>
+                <span class="arrow" aria-hidden="true">⌄</span>
+            </div>
+            <div class="answer">
+                FAQs stands for Frequently Asked Questions.
+            </div>
+        </section>
+
+        <section class="faq">
+            <div class="question">
+                <span>Is it FAQ or FAQs?</span>
+                <span class="arrow" aria-hidden="true">⌄</span>
+            </div>
+            <div class="answer">
+                FAQ is the singular form, while FAQs is the plural form.
+            </div>
+        </section>
+
+        <section class="faq">
+            <div class="question">
+                <span>What are FAQ questions?</span>
+                <span class="arrow" aria-hidden="true">⌄</span>
+            </div>
+            <div class="answer">
+                FAQ questions are common questions along with their answers.
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const questions = document.querySelectorAll(".question");
+
+        questions.forEach(function(question) {
+            question.addEventListener("click", function() {
+                const faq = this.parentElement;
+                faq.classList.toggle("active");
+            });
+        });
+    </script>
+</body>
+</html>
